@@ -18,12 +18,12 @@
     "prepare": "git config core.hooksPath scripts/hooks"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
+    "@biomejs/biome": "2.6.10",
     "@nocoo/base-cli": "^0.3.0",
-    "@types/bun": "1.4.4",
-    "@vitest/coverage-v8": "5.1.0",
+    "@types/bun": "1.4.5",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "7.0.2",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "devalue": "5.9.3",
