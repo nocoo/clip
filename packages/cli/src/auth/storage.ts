@@ -24,9 +24,7 @@ export interface CFAccessCredentials {
 }
 
 export type Credentials =
-  | HeaderCredentials
-  | BrowserLoginCredentials
-  | CFAccessCredentials;
+  HeaderCredentials | BrowserLoginCredentials | CFAccessCredentials;
 
 export function getClipHome(): string {
   return process.env.CLIP_HOME ?? join(homedir(), ".clip");
