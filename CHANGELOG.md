@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.6] - 2026-12-18
+
+### Changed
+- Bumped `nocoo/base-ci` pin to `v2026.27` (`a8a3184`) for Node.js `26.15.1` (CVE-2026-143945).
+
 ## [1.1.0] - 2026-06-23
 
 Minor: redirect-friendly login for self-hosted deployments.
