@@ -8,7 +8,7 @@ import { testCommand } from "./commands/test";
 
 program
   .name("clip")
-  .version("1.1.6")
+  .version("1.1.7")
   .description("Generate CLIs from API schemas");
 
 // clip generate [path]

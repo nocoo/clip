@@ -1,7 +1,7 @@
 {
   "name": "clip",
   "private": true,
-  "version": "1.1.6",
+  "version": "1.1.7",
   "license": "MIT",
   "packageManager": "bun@1.5.0",
   "workspaces": [

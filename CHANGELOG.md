@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.7] - 2026-12-19
+
+### Changed
+- Migrated repository toolchain from Biome/Vitest/TypeScript to Bun 1.5 native `bun fmt`, `bun lint`, `bun check`, and `bun test` via `bunfig.toml`, moving Git hooks from `scripts/hooks/` to `.githooks/` and dropping the `prepare` script.
+- Updated `.github/workflows/quality-slots.yml` to `BUN_VERSION: "1.5.0"` and `nocoo/base-ci` `v2026.28` (`75d55d9`) with `bun-check`, `bun-lint-fmt`, and `bun-test` actions.
+
+### Tests
+- Added CLI unit tests covering required query parameters (`.requiredOption()`) and primitive scalar response shapes (`typeof`).
+
 ## [1.1.6] - 2026-12-18
 
 ### Changed
