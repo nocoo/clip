@@ -304,6 +304,35 @@ describe("generateCli", () => {
     expect(searchContent).toContain("query:");
   });
 
+  it("required query params generate requiredOption in Commander", async () => {
+    const querySchema: ClipSchema = {
+      ...SAMPLE_SCHEMA,
+      endpoints: [
+        {
+          name: "search",
+          method: "GET",
+          path: "/todos",
+          description: "Search todos",
+          params: {
+            query: {
+              q: { type: "string", required: true, description: "Search term" },
+            },
+          },
+        },
+      ],
+    };
+
+    const outputDir = join(tempDir, "required-query-test");
+    await generateCli(querySchema, outputDir);
+
+    const indexContent = await readFile(
+      join(outputDir, "src/index.ts"),
+      "utf-8",
+    );
+
+    expect(indexContent).toContain('.requiredOption("--q <q>", "Search term")');
+  });
+
   it("generates valid package.json with commander dependency", async () => {
     const outputDir = join(tempDir, "pkg-test");
     await generateCli(SAMPLE_SCHEMA, outputDir);

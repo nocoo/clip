@@ -25,5 +25,5 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 - `L2 Runtime`: `N/A` (not a Worker); `L4 E2E`: `N/A` (no Playwright browser runner); `P1 Package`: `N/A` (private workspace packages).
 - `S2 Lint` gaps: `bun lint` has no `css/*`, `html/*`, `.astro` template, `performance/noDelete`, or `security.noSecrets` rules (`gitleaks` covers secrets; `bun fmt` ignores `**/*.css` and `**/*.astro`).
-- `L1 Unit`: `base-ci` `bun-test` checks aggregate `LF/LH >= 90%`, `FNF/FNH >= 90%` on `packages/cli/src/**/*.ts` (fixture apps, `packages/web/**`, types, thin entrypoints excluded). `bun test --coverage` emits no `BRF/BRH` branch records and ignores `/* v8 ignore */` comments (79 uncovered lines in `auth.ts`, `templates.ts`, and `test-generator.ts` are marked `/* v8 ignore */`), leaving aggregate lines at `89.92% (767/853)` vs `90%`.
+- `L1 Unit`: `base-ci` `bun-test` checks aggregate `LF/LH >= 90%`, `FNF/FNH >= 90%` on `packages/cli/src/**/*.ts` (fixture apps, `packages/web/**`, types, thin entrypoints excluded). `bun test --coverage` emits no `BRF/BRH` branch records and ignores `/* v8 ignore */` comments (interactive prompt helpers and defensive guards remain marked `/* v8 ignore */`).
 - `L3 Integration` runs `bun run test:e2e`; local `pre-push` (`.githooks/`) runs on working tree (push-ref scoping `planned`).

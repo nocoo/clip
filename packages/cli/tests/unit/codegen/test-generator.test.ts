@@ -793,4 +793,29 @@ describe("generateTests — edge branches", () => {
     expect(detailContent).toContain('expect(typeof body.id).toBe("string");');
     expect(detailContent).toContain('expect(typeof body.meta).toBe("object");');
   });
+
+  it("validates primitive response shapes with typeof", async () => {
+    const primitiveSchema: ClipSchema = {
+      ...SAMPLE_SCHEMA,
+      endpoints: [
+        {
+          name: "health",
+          method: "GET",
+          path: "/health",
+          description: "Health check",
+          response: { type: "string" },
+        },
+      ],
+    };
+
+    const outputDir = join(tempDir, "primitive-response-shape");
+    await generateTests(primitiveSchema, outputDir);
+
+    const healthContent = await readFile(
+      join(outputDir, "tests/health.test.ts"),
+      "utf-8",
+    );
+
+    expect(healthContent).toContain('expect(typeof body).toBe("string");');
+  });
 });
