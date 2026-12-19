@@ -2,9 +2,7 @@
 /**
  * Run L2 end-to-end tests.
  *
- * E2E specs use Bun's spawn() to boot demo-app and exec the generated CLI,
- * so we run them with `bun test` (native Bun runner) rather than vitest —
- * vitest's node-mode worker can't resolve the "bun" import.
+ * E2E specs use Bun's spawn() to boot demo-app and exec the generated CLI.
  *
  * --concurrency=1 keeps test files serial so two parallel demo-app
  * instances don't race for ports or process.chdir().

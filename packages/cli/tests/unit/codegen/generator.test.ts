@@ -1,7 +1,8 @@
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
 import { generateCli } from "../../../src/codegen/generator";
 import type { ClipSchema } from "../../../src/schema/types";
 

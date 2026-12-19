@@ -1,10 +1,9 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-
-const mock = vi.fn;
-
+import { afterAll, beforeAll, describe, expect, it, mock } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+import type { performLogin as PerformLogin } from "@nocoo/base-cli";
 
 let tempDir: string;
 let storage: typeof import("../../../src/auth/storage");
@@ -330,8 +329,7 @@ describe("authLogin", () => {
 
     await authLogin("login-success", {
       parseSchema: async () => browserLoginSchema,
-      // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-      performLogin: performLogin as any,
+      performLogin: performLogin as unknown as typeof PerformLogin,
       openBrowser,
     });
 
@@ -365,8 +363,7 @@ describe("authLogin", () => {
     try {
       await authLogin("login-fail", {
         parseSchema: async () => browserLoginSchema,
-        // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-        performLogin: performLogin as any,
+        performLogin: performLogin as unknown as typeof PerformLogin,
         openBrowser: mock(async () => {}),
       });
     } catch {
@@ -396,8 +393,9 @@ describe("authLogin", () => {
     try {
       await authLogin("login-no-msg", {
         parseSchema: async () => browserLoginSchema,
-        // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-        performLogin: mock(async () => ({ success: false })) as any,
+        performLogin: mock(async () => ({
+          success: false,
+        })) as unknown as typeof PerformLogin,
         openBrowser: mock(async () => {}),
       });
     } catch {
@@ -468,8 +466,7 @@ describe("authLogin", () => {
           loginUrl: "https://saas.example.org/custom/login",
         },
       }),
-      // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-      performLogin: performLogin as any,
+      performLogin: performLogin as unknown as typeof PerformLogin,
       openBrowser: mock(async () => {}),
     });
 
@@ -498,8 +495,7 @@ describe("authLogin", () => {
 
     await authLogin("plain-login", {
       parseSchema: async () => browserLoginSchema,
-      // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-      performLogin: performLogin as any,
+      performLogin: performLogin as unknown as typeof PerformLogin,
       openBrowser: mock(async () => {}),
     });
 
@@ -531,8 +527,7 @@ describe("authLogin", () => {
     try {
       await authLogin("plain-login", {
         parseSchema: async () => browserLoginSchema,
-        // biome-ignore lint/suspicious/noExplicitAny: test mock typing
-        performLogin: performLogin as any,
+        performLogin: performLogin as unknown as typeof PerformLogin,
         openBrowser: mock(async () => {}),
       });
     } finally {

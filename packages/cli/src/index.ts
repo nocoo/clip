@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { program } from "commander";
+
 import { authLogin, authRemove, authSet, authShow } from "./commands/auth";
 import { generate } from "./commands/generate";
 import { install } from "./commands/install";

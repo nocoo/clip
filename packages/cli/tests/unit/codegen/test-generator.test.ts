@@ -1,7 +1,8 @@
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
 import { generateTests } from "../../../src/codegen/test-generator";
 import type { ClipSchema } from "../../../src/schema/types";
 
@@ -626,7 +627,6 @@ describe("generateTests — browser-login schemas", () => {
     );
 
     // The header value is templated with the configured prefix
-    // biome-ignore lint/suspicious/noTemplateCurlyInString: literal expected substring in generated source
     expect(listContent).toContain('"Authorization": `Bearer ${API_KEY}`');
     // The bare 'API_KEY' should not be used as the auth value verbatim
     expect(listContent).not.toMatch(/"Authorization":\s*API_KEY\b/);
@@ -641,7 +641,6 @@ describe("generateTests — browser-login schemas", () => {
       "utf-8",
     );
 
-    // biome-ignore lint/suspicious/noTemplateCurlyInString: literal expected substring in generated source
     expect(crudContent).toContain('"Authorization": `Bearer ${API_KEY}`');
     // Every step uses the prefixed header — no bare API_KEY as header value
     expect(crudContent).not.toMatch(/"Authorization":\s*API_KEY\b/);

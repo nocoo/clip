@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { ZodError } from "zod";
+
 import type { ClipSchema } from "../../../src/schema/types";
 import {
   ClipSchemaZod,

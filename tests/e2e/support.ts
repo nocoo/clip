@@ -12,6 +12,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { spawn } from "bun";
 
 export interface DemoAppHandle {
@@ -61,6 +62,7 @@ export async function startDemoApp(
     const reason = err instanceof Error ? err.message : String(err);
     throw new Error(
       `startDemoApp failed: ${reason}\n--- demo-app stdout ---\n${stdout}\n--- demo-app stderr ---\n${stderr}`,
+      { cause: err },
     );
   }
 

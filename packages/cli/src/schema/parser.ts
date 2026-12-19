@@ -1,5 +1,7 @@
 import { readFile } from "node:fs/promises";
+
 import { parse as parseYaml } from "yaml";
+
 import type { ClipSchema } from "./types";
 import { ClipSchemaError } from "./types";
 import { ClipSchemaZod, validateSemantics } from "./validator";
@@ -11,6 +13,7 @@ export async function parseClipSchema(filePath: string): Promise<ClipSchema> {
   } catch (err) {
     throw new Error(
       `Failed to read schema file: ${filePath} — ${(err as Error).message}`,
+      { cause: err },
     );
   }
 
@@ -18,7 +21,9 @@ export async function parseClipSchema(filePath: string): Promise<ClipSchema> {
   try {
     parsed = parseYaml(raw);
   } catch (err) {
-    throw new Error(`Invalid YAML in ${filePath}: ${(err as Error).message}`);
+    throw new Error(`Invalid YAML in ${filePath}: ${(err as Error).message}`, {
+      cause: err,
+    });
   }
 
   const validated = ClipSchemaZod.parse(parsed);

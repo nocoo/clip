@@ -6,7 +6,7 @@
 # Real entries link by absolute path (read-only reuse). Symlink entries are
 # recreated from readlink() targets so relative workspace links rebind to the
 # snapshot's staged packages. Scope containers (@…) are real directories that
-# hold such links. .cache/.vite/.vitest stay snapshot-local so runners do not
+# hold such links. .cache stays snapshot-local so runners do not
 # write through into the worktree.
 
 set -e
@@ -26,7 +26,7 @@ link_dir() (
 		[ -e "$entry" ] || continue
 		name=${entry##*/}
 		case $name in
-		.cache | .vite | .vitest) continue ;;
+		.cache) continue ;;
 		esac
 		if [ -L "$entry" ]; then
 			ln -s "$(readlink "$entry")" "$dst/$name"

@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+
 import type { ClipSchema } from "../schema/types";
 
 type ResponseSchema = NonNullable<ClipSchema["endpoints"][number]["response"]>;
@@ -202,7 +203,6 @@ function renderCrudSequenceTest(
 
   // Helper: replace all :paramName occurrences in a path with the template variable
   const replacePathParam = (path: string): string =>
-    // biome-ignore lint/suspicious/noTemplateCurlyInString: intentional template placeholder for generated code
     path.replace(new RegExp(`:${pathParamName}`, "g"), "${createdId}");
 
   const auth = buildAuthHeaderExpression(schema);

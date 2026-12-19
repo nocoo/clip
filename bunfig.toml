@@ -1,2 +1,49 @@
 [install]
 peer = false
+
+[fmt]
+useTabs = false
+tabWidth = 2
+singleQuote = false
+semi = true
+sortImports = true
+ignorePatterns = [
+  "**/*.md",
+  "**/*.toml",
+  "**/*.yml",
+  "**/*.yaml",
+  "bun.lock",
+  ".github/workflows/**",
+  "**/.clip-output/**",
+  "**/.astro/**",
+  "**/coverage/**",
+  "**/dist/**",
+  "**/*.css",
+  "**/*.astro",
+]
+
+[lint]
+maxWarnings = 0
+
+[lint.rules]
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+
+[test]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "./coverage"
+coveragePathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/tests/**",
+  "**/*.d.ts",
+  "**/*.config.ts",
+  "packages/cli/src/index.ts",
+  "packages/cli/src/commands/install.ts",
+  "packages/cli/src/commands/test.ts",
+  "packages/cli/src/schema/types.ts",
+  "packages/example-api/**",
+  "packages/demo-app/**",
+  "packages/web/**",
+]

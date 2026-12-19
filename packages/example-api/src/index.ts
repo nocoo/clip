@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+
 import { authMiddleware } from "./middleware/auth";
 import { todosRouter } from "./routes/todos";
 

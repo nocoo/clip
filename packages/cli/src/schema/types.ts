@@ -1,4 +1,5 @@
 import type { z } from "zod";
+
 import type { ClipSchemaZod } from "./validator";
 
 export type ClipSchema = z.infer<typeof ClipSchemaZod>;

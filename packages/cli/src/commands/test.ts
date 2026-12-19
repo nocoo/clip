@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+
 import { loadCredentials } from "../auth/storage";
 
 interface ClipMetadata {

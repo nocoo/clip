@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+
 import { generate } from "./generate";
 
 /**
@@ -6,9 +7,9 @@ import { generate } from "./generate";
  * generated CLI.
  */
 export async function install(schemaPath: string): Promise<void> {
-  const schema = await (await import("../schema/parser")).parseClipSchema(
-    schemaPath,
-  );
+  const schema = await (
+    await import("../schema/parser")
+  ).parseClipSchema(schemaPath);
   await generate(schemaPath);
 
   const outputDir = resolve(`.clip-output/${schema.alias}`);

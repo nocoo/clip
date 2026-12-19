@@ -1,7 +1,9 @@
 #!/bin/bash
 # === Quality Gate: pre-commit ===
-# Unified L1 against the Git index snapshot, not the working tree.
-set -e
+# Format/lint staged files, verify types/unit tests against the Git index
+# snapshot, and scan staged changes for secrets.
+set -euo pipefail
+
 command -v git >/dev/null 2>&1 || {
 	echo "pre-commit: git is required" >&2
 	exit 1
@@ -10,6 +12,26 @@ command -v bun >/dev/null 2>&1 || {
 	echo "pre-commit: bun is required" >&2
 	exit 1
 }
+
+repo=$(git rev-parse --show-toplevel)
+cd "$repo"
+
+if [ ! -d "$repo/node_modules" ]; then
+	echo "pre-commit: node_modules is required (run bun install)" >&2
+	exit 1
+fi
+
+start=$SECONDS
+
+echo "🔍 Running pre-commit checks..."
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo "pre-commit: gitleaks is required (install via: brew install gitleaks)" >&2
+	exit 1
+fi
+gitleaks git --staged --no-banner --redact
 
 snapshot=
 cleanup() {
@@ -26,16 +48,9 @@ trap "exit 130" INT
 trap "exit 143" TERM
 trap "exit 129" HUP
 
-echo "🔍 Running pre-commit checks (index snapshot)..."
-
 snapshot=$(mktemp -d "${TMPDIR:-/tmp}/clip-index-XXXXXX")
-git checkout-index --all --prefix="$snapshot/"
-repo=$(git rev-parse --show-toplevel)
+git checkout-index --all --force --prefix="$snapshot/"
 
-if [ ! -d "$repo/node_modules" ]; then
-	echo "pre-commit: node_modules is required (run bun install)" >&2
-	exit 1
-fi
 if [ ! -f "$snapshot/package.json" ] || [ ! -f "$snapshot/bun.lock" ]; then
 	echo "pre-commit: staged package.json and bun.lock are required" >&2
 	exit 1
@@ -48,7 +63,7 @@ fi
 
 rm -rf "$snapshot/node_modules"
 sh "$repo/scripts/snapshot-node-modules.sh" "$repo" "$snapshot"
-mkdir -p "$snapshot/node_modules/.vite" "$snapshot/node_modules/.vitest" "$snapshot/.cache"
+mkdir -p "$snapshot/.cache"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX
 unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 export XDG_CACHE_HOME="$snapshot/.cache"
@@ -56,27 +71,8 @@ export XDG_STATE_HOME="$snapshot/.cache"
 PATH="$snapshot/node_modules/.bin:$PATH"
 cd "$snapshot"
 
-if ! grep -Fq -- '--coverage' package.json; then
-	echo "pre-commit: test:unit must run vitest with --coverage" >&2
-	exit 1
-fi
+bun check --no-script --cwd "$snapshot"
+bun test packages/cli/tests/unit
 
-# Reject focused or permanently skipped tests in the staged tree.
-test_files=$(find packages tests -type f \( -name '*.test.ts' -o -name '*.spec.ts' \) 2>/dev/null || true)
-if [ -n "$test_files" ]; then
-	if echo "$test_files" | xargs grep -En '(^|[^.\w])(it|test|describe)\.only\s*\(' 2>/dev/null; then
-		echo "pre-commit: test.only / describe.only is forbidden" >&2
-		exit 1
-	fi
-	if echo "$test_files" | xargs grep -En '(^|[^.\w])(it|test|describe)\.skip\s*\(' 2>/dev/null; then
-		echo "pre-commit: committed test.skip / describe.skip is forbidden" >&2
-		exit 1
-	fi
-fi
-
-start=$SECONDS
-bun run typecheck
-bun run lint
-bun run test:unit
 elapsed=$((SECONDS - start))
 echo "✅ Pre-commit checks passed (${elapsed}s, index snapshot)"

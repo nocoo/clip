@@ -8,7 +8,7 @@
     "clip": "src/index.ts"
   },
   "scripts": {
-    "test:unit": "vitest run --coverage"
+    "test:unit": "bun test tests/unit --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=../../coverage"
   },
   "devDependencies": {},
   "dependencies": {

@@ -1,11 +1,11 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 echo "🔍 Running pre-push checks..."
 
-# L2 — End-to-end behavior proofs (real spawn, real HTTP)
+# L3 — End-to-end behavior proofs (real spawn, real HTTP)
 bun run test:e2e
 
-# G2 — Security scanning (hard-fail; bypassing is the wrong incentive)
+# G1/G2 — Security scanning (hard-fail; bypassing is the wrong incentive)
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "❌ gitleaks not installed. Install via: brew install gitleaks" >&2
   exit 1

@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import type { ClipSchema, ValidationError } from "./types";
 
 const aliasPattern = /^[a-z][a-z0-9-]*$/;
